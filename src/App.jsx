@@ -16,9 +16,6 @@ const CONSEILS = [
   { id: 2, titre: "Tourner le pot", texte: "Un quart de tour chaque semaine pour une pousse bien droite." },
   { id: 3, titre: "Dépoussiérer", texte: "Un chiffon humide sur les feuilles, elles captent mieux la lumière." },
 ];
-import Header from "./components/Header.jsx";
-import Bandeau from "./components/Bandeau.jsx";
-import CartePlante from "./components/CartePlante.jsx";
 
 
 function App() {
