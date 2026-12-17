@@ -7,6 +7,8 @@ import { plantes } from "./data/plantes.js";
 import { formaterPrix } from "./utils/format.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
+import Header from "./components/Header.jsx";
+
 import CartePlante from "./components/CartePlante.jsx";
 
 function App() {
@@ -18,22 +20,7 @@ function App() {
 
   return (
     <div className={sombre ? "site sombre" : "site"}>
-      <header className="header">
-        <a href="#" className="logo">Verdure<span>.</span></a>
-        <nav>
-          <ul className="menu">
-            <li><a href="#" className="actif">Accueil</a></li>
-            <li><a href="#boutique">Boutique</a></li>
-            <li><a href="#">Contact</a></li>
-          </ul>
-        </nav>
-        <div className="header-actions">
-          <button type="button" className="bouton-theme" onClick={basculerTheme}>
-            Thème sombre
-          </button>
-          <a href="#panier" className="bouton bouton-contour">Mon panier</a>
-        </div>
-      </header>
+    <Header sombre={sombre} onBasculerTheme={basculerTheme}/>
 
       <Hero />
 
