@@ -16,11 +16,9 @@ function CartePlante({ plante }) {
         <h3>{plante.nom}</h3>
         <p className="nom-latin">{plante.nomLatin}</p>
         <div className="liens-carte">
-          {/* N3 */}
           <button type="button" className="lien-details" onClick={() => setJaime(jaime + 1)}>
             J’aime ({jaime})
           </button>
-          {/* N4 */}
           <button
             type="button"
             className="lien-details"
@@ -29,7 +27,6 @@ function CartePlante({ plante }) {
             {detailsOuverts ? "Masquer" : "Détails"}
           </button>
         </div>
-        {/* N4 */}
         {detailsOuverts && (
           <div className="details">
             <p>Lumière : {plante.lumiere}</p>
