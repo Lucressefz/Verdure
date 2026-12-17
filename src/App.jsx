@@ -9,7 +9,6 @@ import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 
-const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
 
 function App() {
   const [sombre, setSombre] = useState(false);
