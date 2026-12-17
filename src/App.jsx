@@ -8,11 +8,13 @@ import { formaterPrix } from "./utils/format.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
-
+import Bandeau from "./components/Bandeau.jsx";
 import CartePlante from "./components/CartePlante.jsx";
+
 
 function App() {
   const [sombre, setSombre] = useState(false);
+  const [afficherBandeau, setAfficherBandeau] = useState(true);
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -21,6 +23,8 @@ function App() {
   return (
     <div className={sombre ? "site sombre" : "site"}>
     <Header sombre={sombre} onBasculerTheme={basculerTheme}/>
+
+    {afficherBandeau && (<Bandeau message="Livraison offerte dès 40 € d’achat" onFermer={() => setAfficherBandeau(false)}/>)}
 
       <Hero />
 
@@ -46,6 +50,8 @@ function App() {
               <CartePlante key={plante.id} plante={plante} />
             ))}
           </div>
+
+
         </section>
 
         <aside className="panier" id="panier">
