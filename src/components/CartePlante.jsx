@@ -3,7 +3,7 @@ import { formaterPrix } from "../utils/format.js";
 
 const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
 
-function CartePlante({ plante }) {
+function CartePlante({ plante, onAjouter }) { 
   const [jaime, setJaime] = useState(0);                         
   const [detailsOuverts, setDetailsOuverts] = useState(false);   
 
@@ -36,7 +36,9 @@ function CartePlante({ plante }) {
       </div>
       <div className="produit-bas">
         <p className="prix">{formaterPrix(plante.prix)}</p>
-        <button type="button" className="bouton-ajouter">Ajouter</button>
+        <button type="button" className="bouton-ajouter" onClick={() => onAjouter(plante)}>
+          Ajouter
+        </button>
       </div>
     </article>
   );

@@ -32,6 +32,6 @@ Parceque le theme il affecte toutes les pages du site, si on le met dans un comp
 
 
 
-Malik : N1, N2,N6 / Lucresse : N3, N4, N5,
+Malik : N1, N2,N6, F1, F2/ Lucresse : N3, N4, N5, F3, F4
 
 
