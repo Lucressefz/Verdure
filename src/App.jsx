@@ -10,6 +10,7 @@ import CartePlante from "./components/CartePlante.jsx";
 import Conseil from "./components/Conseil.jsx";
 import Footer from "./components/Footer.jsx";
 import Bandeau from "./components/Bandeau.jsx";
+import Panier from "./components/Panier.jsx"; 
 
 
 const CONSEILS = [
@@ -27,6 +28,7 @@ function App() {
   const [afficherBandeau, setAfficherBandeau] = useState(true);
   const [difficulte, setDifficulte] = useState("toutes");
   const [recherche, setRecherche] = useState("");
+  const [panier, setPanier] = useState([]); 
 
   const plantesFiltrees = plantes.filter((plante) => {
   const correspondDifficulte =
@@ -44,6 +46,22 @@ function App() {
 
   function basculerTheme() {
     setSombre(!sombre);
+  }
+  function reinitialiser() {
+    setRecherche("");
+    setDifficulte("toutes");
+  }
+
+  function ajouterAuPanier(plante) {
+    setPanier([...panier, plante]);
+  }
+
+  function retirerDuPanier(index) {
+    setPanier(panier.filter((plante, i) => i !== index));
+  }
+
+  function viderPanier() {
+    setPanier([]);
   }
 
   return (
@@ -76,22 +94,24 @@ function App() {
             </select>
           </div>
 
-
-          <div className="produits">
-            {plantesFiltrees.map((plante) => (
-              <CartePlante key={plante.id} plante={plante} />
-            ))}
-          </div>       
+          {plantesFiltrees.length === 0 ? (
+            <div className="message-vide">
+              <p>Aucune plante ne correspond à votre recherche.</p>
+              <button type="button" className="bouton" onClick={reinitialiser}>
+                Réinitialiser
+              </button>
+            </div>
+          ) : (
+            <div className="produits">
+              {plantesFiltrees.map((plante) => ( <CartePlante key={plante.id} plante={plante} onAjouter={ajouterAuPanier} />))}
+            </div>
+          )}
 
 
         </section>
 
-        <aside className="panier" id="panier">
-          <h2>Mon panier (0)</h2>
-          <p className="panier-vide">Votre panier est vide.</p>
-          <p className="panier-total">Total : 0,00 €</p>
-          <button type="button" className="bouton">Vider le panier</button>
-        </aside>
+      
+        <Panier lignes={panier} onRetirer={retirerDuPanier} onVider={viderPanier} />
       </div>
 
       <section className="conseils">
