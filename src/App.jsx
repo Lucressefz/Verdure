@@ -25,6 +25,22 @@ const CONSEILS = [
 function App() {
   const [sombre, setSombre] = useState(false);
   const [afficherBandeau, setAfficherBandeau] = useState(true);
+  const [difficulte, setDifficulte] = useState("toutes");
+  const [recherche, setRecherche] = useState("");
+
+  const plantesFiltrees = plantes.filter((plante) => {
+  const correspondDifficulte =
+    difficulte === "toutes" || plante.difficulte === difficulte;
+
+  const texte = recherche.toLowerCase();
+
+  const correspondRecherche =
+    plante.nom.toLowerCase().includes(texte) ||
+    plante.nomLatin.toLowerCase().includes(texte);
+
+  return correspondDifficulte && correspondRecherche;
+});
+
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -42,12 +58,17 @@ function App() {
         <section className="boutique">
           <div className="boutique-entete">
             <h2>Toutes nos plantes</h2>
-            <p className="nb-plantes">{plantes.length} plantes</p>
+            <p className="nb-plantes">{plantesFiltrees.length} plante{plantesFiltrees.length > 1 ? "s" : ""}</p>
           </div>
 
+
           <div className="outils">
-            <input type="search" placeholder="Rechercher une plante…" />
-            <select>
+            <input type="search" placeholder="Rechercher une plante…"
+             value={recherche}
+             onChange={(e) => setRecherche(e.target.value)}/>
+            <select
+              value={difficulte}
+              onChange={(e) => setDifficulte(e.target.value)}>
               <option value="toutes">Toutes les difficultés</option>
               <option value="facile">Facile</option>
               <option value="intermediaire">Intermédiaire</option>
@@ -55,11 +76,12 @@ function App() {
             </select>
           </div>
 
+
           <div className="produits">
-            {plantes.map((plante) => (
+            {plantesFiltrees.map((plante) => (
               <CartePlante key={plante.id} plante={plante} />
             ))}
-          </div>
+          </div>       
 
 
         </section>
